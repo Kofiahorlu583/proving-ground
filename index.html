@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proving Ground: an AI tester that has to prove its bugs</title>
+  <meta name="description" content="Practice forms with real faults in them, and an AI tester that runs its tests on the live form.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23182b6b'/%3E%3Cpath d='M8 17l5 5L25 9' fill='none' stroke='%23ffd84a' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <header>
+    <a class="skip" href="#form-name">Skip to the form</a>
+    <p class="brand">Proving Ground</p>
+    <div id="forms" role="group" aria-label="Practice forms"></div>
+  </header>
+
+  <main>
+    <section class="opening">
+      <h1 id="headline" aria-live="polite"></h1>
+      <div>
+        <p>Ask the AI to find the faults, or find them yourself. The AI types into the real form below, and a fault only counts when the form proves it.</p>
+        <button type="button" id="basic-checks" data-waits>Run the basic checks</button>
+      </div>
+    </section>
+
+    <div class="bench">
+      <section aria-labelledby="rules-title">
+        <h2 id="rules-title">What the form should do</h2>
+        <ol id="rules"></ol>
+      </section>
+
+      <section class="specimen" aria-labelledby="form-name">
+        <div class="specimen-head">
+          <h2 id="form-name" tabindex="-1"></h2>
+          <p id="build"></p>
+        </div>
+        <form id="form" novalidate>
+          <div id="fields"></div>
+          <button type="submit" id="submit"></button>
+          <div id="outcome" data-testid="outcome" role="status"></div>
+        </form>
+        <details>
+          <summary>Log your own test</summary>
+          <form id="own-test">
+            <p>Fill in the form above first. Then say which rule you are testing and what should happen.</p>
+            <label for="own-rule">Rule</label>
+            <select id="own-rule" name="rule"></select>
+            <fieldset>
+              <legend>The form should</legend>
+              <label><input type="radio" name="expect" value="accept" checked> accept it</label>
+              <label><input type="radio" name="expect" value="reject"> reject it</label>
+            </fieldset>
+            <button type="submit" class="quiet" data-waits>Run and log</button>
+          </form>
+        </details>
+      </section>
+
+      <div id="assistant"></div>
+    </div>
+
+    <section class="log" aria-labelledby="log-title">
+      <div class="log-head">
+        <h2 id="log-title">Test log</h2>
+        <div id="log-actions">
+          <button type="button" id="retest" data-waits>Rerun on the repaired form</button>
+          <button type="button" id="export" class="quiet" data-waits>Download Playwright tests</button>
+          <button type="button" id="clear" class="quiet" data-waits>Clear log</button>
+        </div>
+      </div>
+      <p id="log-empty">No tests yet. Run the basic checks to see how a log looks when it misses every fault.</p>
+      <div id="log-table" class="scroll" role="region" aria-label="Test log table" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">No.</th><th scope="col">Rule</th><th scope="col">Test</th><th scope="col">Run by</th><th scope="col">Should</th><th scope="col">Result</th><th scope="col">After repair</th><th scope="col">Report</th></tr>
+          </thead>
+          <tbody id="log"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Nothing you type into the practice forms is sent by the forms themselves. If you use the AI tester, your chat and the test results go to the AI account you connect, or to TensorPass if you use its free answers.</p>
+  </footer>
+</body>
+</html>

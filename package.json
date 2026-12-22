@@ -1,0 +1,23 @@
+{
+  "name": "proving-ground",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Practice forms with real faults in them, and an AI tester that has to prove each one. Built on AI Connect.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@playwright/test": "^1.66.1",
+    "@tensorpass/aiconnect-elements": "^0.1.26"
+  }
+}
